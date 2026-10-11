@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <defs>
+    <!-- Background Circle Gradient -->
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stopColor="#18294F"/>
+      <stop offset="100%" stopColor="#0F1D38"/>
+    </linearGradient>
+    <!-- Cap Gradient -->
+    <linearGradient id="capGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stopColor="#55C5FC"/>
+      <stop offset="100%" stopColor="#2AA2E3"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Circular Outer Badge -->
+  <circle cx="32" cy="32" r="30" fill="url(#bgGrad)" stroke="#43B7F5" stroke-width="2.5"/>
+
+  <!-- Penguin White Face Mask -->
+  <path d="M 19 35 C 19 24, 25 18, 32 18 C 39 18, 45 24, 45 35 C 45 47, 40 54, 32 54 C 24 54, 19 47, 19 35 Z" fill="#FFFDF8"/>
+
+  <!-- Explorer Cap Dome -->
+  <path d="M 22 20 C 22 10, 27 7, 32 7 C 37 7, 42 10, 42 20 Z" fill="url(#capGrad)"/>
+  <!-- Cap Brim -->
+  <ellipse cx="32" cy="20" rx="15" ry="3.5" fill="#43B7F5"/>
+  <ellipse cx="32" cy="20.5" rx="13" ry="2.5" fill="#2AA2E3"/>
+
+  <!-- Golden Explorer Star Badge on Cap -->
+  <path d="M 32 10 L 33 12.5 L 35.5 12.8 L 33.6 14.5 L 34.2 17 L 32 15.6 L 29.8 17 L 30.4 14.5 L 28.5 12.8 L 31 12.5 Z" fill="#FFD45A" stroke="#E5B833" stroke-width="0.5"/>
+
+  <!-- Penguin Eyes -->
+  <circle cx="27" cy="31" r="3.2" fill="#18294F"/>
+  <circle cx="37" cy="31" r="3.2" fill="#18294F"/>
+  <!-- Eye Sparkles -->
+  <circle cx="26" cy="30" r="1.1" fill="#FFFFFF"/>
+  <circle cx="36" cy="30" r="1.1" fill="#FFFFFF"/>
+
+  <!-- Rosy Cheeks -->
+  <ellipse cx="23" cy="35" rx="2.5" ry="1.5" fill="#FF8066" opacity="0.7"/>
+  <ellipse cx="41" cy="35" rx="2.5" ry="1.5" fill="#FF8066" opacity="0.7"/>
+
+  <!-- Bright Orange Beak -->
+  <polygon points="29,33 35,33 32,38" fill="#FF9600" stroke="#E67E00" stroke-width="0.7" stroke-linejoin="round"/>
+</svg>

@@ -1,0 +1,175 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    font-family: 'Nunito', 'Inter', system-ui, -apple-system, sans-serif;
+    background-color: #FFF9EF;
+    color: #18294F;
+  }
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Nunito', sans-serif;
+    font-weight: 800;
+  }
+}
+
+/* 3D Tactile Buttons inspired by Duolingo & LearnQuest Adventure */
+@layer components {
+  .btn-3d-green {
+    @apply bg-[#58CC02] hover:bg-[#61E002] active:translate-y-[2px] active:shadow-none text-white font-extrabold uppercase tracking-wide rounded-2xl transition-all duration-100 flex items-center justify-center;
+    box-shadow: 0 4px 0 #46A302;
+    border-bottom: 4px solid #46A302;
+  }
+  .btn-3d-green:active {
+    border-bottom-width: 0px;
+    transform: translateY(4px);
+  }
+
+  .btn-3d-blue, .btn-3d-ocean {
+    @apply bg-[#43B7F5] hover:bg-[#5BC2F7] active:translate-y-[2px] active:shadow-none text-white font-extrabold uppercase tracking-wide rounded-2xl transition-all duration-100 flex items-center justify-center;
+    box-shadow: 0 4px 0 #2AA2E3;
+    border-bottom: 4px solid #2AA2E3;
+  }
+  .btn-3d-blue:active, .btn-3d-ocean:active {
+    border-bottom-width: 0px;
+    transform: translateY(4px);
+  }
+
+  .btn-3d-coral {
+    @apply bg-[#FF8066] hover:bg-[#FF9580] active:translate-y-[2px] active:shadow-none text-white font-extrabold uppercase tracking-wide rounded-2xl transition-all duration-100 flex items-center justify-center;
+    box-shadow: 0 4px 0 #E8654A;
+    border-bottom: 4px solid #E8654A;
+  }
+  .btn-3d-coral:active {
+    border-bottom-width: 0px;
+    transform: translateY(4px);
+  }
+
+  .btn-3d-navy {
+    @apply bg-[#18294F] hover:bg-[#22396B] active:translate-y-[2px] active:shadow-none text-white font-extrabold uppercase tracking-wide rounded-2xl transition-all duration-100 flex items-center justify-center;
+    box-shadow: 0 4px 0 #0F1D38;
+    border-bottom: 4px solid #0F1D38;
+  }
+  .btn-3d-navy:active {
+    border-bottom-width: 0px;
+    transform: translateY(4px);
+  }
+
+  .btn-3d-white {
+    @apply bg-white hover:bg-slate-50 text-[#18294F] border-2 border-[#E5E7EB] font-extrabold uppercase tracking-wide rounded-2xl transition-all duration-100 flex items-center justify-center;
+    box-shadow: 0 4px 0 #E5E7EB;
+    border-bottom: 4px solid #D1D5DB;
+  }
+  .btn-3d-white:active {
+    border-bottom-width: 2px;
+    transform: translateY(3px);
+  }
+
+  .btn-3d-yellow, .btn-3d-sunny {
+    @apply bg-[#FFD45A] hover:bg-[#FFE07A] text-[#18294F] font-extrabold uppercase tracking-wide rounded-2xl transition-all duration-100 flex items-center justify-center;
+    box-shadow: 0 4px 0 #E5B833;
+    border-bottom: 4px solid #E5B833;
+  }
+  .btn-3d-yellow:active, .btn-3d-sunny:active {
+    border-bottom-width: 0px;
+    transform: translateY(4px);
+  }
+
+  /* Tactile Card with bottom edge depth */
+  .card-tactile {
+    @apply bg-white rounded-3xl border-2 border-[#E5E7EB] transition-all duration-150;
+    box-shadow: 0 4px 0 #E5E7EB;
+  }
+  .card-tactile-interactive {
+    @apply bg-white rounded-3xl border-2 border-[#E5E7EB] hover:border-[#1CB0F6] hover:-translate-y-1 transition-all duration-150 cursor-pointer;
+    box-shadow: 0 4px 0 #E5E7EB;
+  }
+  .card-tactile-interactive:hover {
+    box-shadow: 0 6px 0 #BAE6FD;
+  }
+
+  /* Option buttons during Quiz */
+  .btn-quiz-option {
+    @apply w-full text-left p-4 rounded-2xl border-2 border-[#E5E7EB] bg-white hover:bg-slate-50 text-[#17345C] font-bold transition-all duration-100 flex items-center justify-between cursor-pointer;
+    box-shadow: 0 4px 0 #E5E7EB;
+  }
+  .btn-quiz-option:hover {
+    @apply border-[#1CB0F6] bg-[#F0F9FF];
+    box-shadow: 0 4px 0 #BAE6FD;
+  }
+  .btn-quiz-option:active {
+    transform: translateY(2px);
+    box-shadow: 0 2px 0 #BAE6FD;
+  }
+  .btn-quiz-option.selected {
+    @apply border-[#1CB0F6] bg-[#DFF5FF] text-[#0C4A6E];
+    box-shadow: 0 4px 0 #0284C7;
+  }
+  .btn-quiz-option.correct {
+    @apply border-[#58CC02] bg-[#DDF8E8] text-[#14532D];
+    box-shadow: 0 4px 0 #46A302;
+  }
+  .btn-quiz-option.incorrect {
+    @apply border-[#FF4B4B] bg-[#FFE5E5] text-[#991B1B];
+    box-shadow: 0 4px 0 #EA2B2B;
+  }
+}
+
+/* Fraction Notation styling */
+.fraction-display {
+  display: inline-flex;
+  flex-direction: column;
+  vertical-align: middle;
+  text-align: center;
+  padding: 0 4px;
+  line-height: 1.1;
+  font-weight: 800;
+}
+.fraction-display .num {
+  border-bottom: 2.5px solid currentColor;
+  padding-bottom: 2px;
+}
+.fraction-display .den {
+  padding-top: 2px;
+}
+
+/* Playful Cartoon Float Animations */
+@keyframes float-slow {
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  50% { transform: translateY(-8px) rotate(2deg); }
+}
+
+@keyframes float-reverse {
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  50% { transform: translateY(8px) rotate(-2deg); }
+}
+
+@keyframes gentle-bounce {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.05); }
+}
+
+.animate-float-slow {
+  animation: float-slow 4s ease-in-out infinite;
+}
+
+.animate-float-reverse {
+  animation: float-reverse 5s ease-in-out infinite;
+}
+
+.animate-gentle-bounce {
+  animation: gentle-bounce 2s ease-in-out infinite;
+}
+
+/* Reduced motion preference */
+@media (prefers-reduced-motion: reduce) {
+  .animate-float-slow,
+  .animate-float-reverse,
+  .animate-gentle-bounce {
+    animation: none !important;
+  }
+}
