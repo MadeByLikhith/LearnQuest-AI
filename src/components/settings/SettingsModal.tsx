@@ -18,7 +18,7 @@ import {
 } from 'lucide-react';
 import { LearnerProfile } from '../../types';
 import { resetLocalData, updateLearnerProfile } from '../../services/dataService';
-import { signOutUser } from '../../services/authService';
+import { signOutUser, isSupabaseCurrentlyReachable } from '../../services/authService';
 import { StudentAvatar } from '../common/StudentAvatar';
 import { isSupabaseConfigured } from '../../lib/supabase';
 
@@ -88,14 +88,16 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
 
   const handleSignOut = async () => {
     setSigningOut(true);
-    await signOutUser();
-    setTimeout(() => {
-      setSigningOut(false);
-      onClose();
+    try {
       if (onSignOut) {
-        onSignOut();
+        await onSignOut();
+      } else {
+        await signOutUser();
       }
-    }, 300);
+      onClose();
+    } finally {
+      setSigningOut(false);
+    }
   };
 
   return (
@@ -252,16 +254,22 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
               <span>Data Engine</span>
             </div>
             <span className={`px-2.5 py-0.5 rounded-full text-[10px] font-black uppercase ${
-              isSupabaseConfigured
+              isSupabaseCurrentlyReachable()
                 ? 'bg-[#DDF8E8] text-[#46A302] border border-[#58CC02]/30'
                 : 'bg-[#FFF7D6] text-[#E5A500] border border-[#FFC800]/30'
             }`}>
-              {isSupabaseConfigured ? 'Supabase PostgreSQL' : 'Local Storage Engine'}
+              {isSupabaseCurrentlyReachable()
+                ? 'Supabase PostgreSQL'
+                : isSupabaseConfigured
+                ? 'Local Mode (Cloud Offline)'
+                : 'Local Storage Engine'}
             </span>
           </div>
           <p className="text-xs text-[#777777] font-semibold leading-relaxed">
-            {isSupabaseConfigured
+            {isSupabaseCurrentlyReachable()
               ? 'Connected to live cloud PostgreSQL database with Row-Level Security for authenticated users.'
+              : isSupabaseConfigured
+              ? 'Cloud database is currently unreachable. Accounts and progress are safely stored on this device.'
               : 'Operating with full feature persistence in browser storage. Attempts and mastery progress persist across sessions.'}
           </p>
         </div>

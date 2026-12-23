@@ -170,6 +170,14 @@ export function App() {
     setActiveProfile(null);
     setAttempts([]);
     setProgressMap({});
+    setActiveMission(null);
+    setActiveQuestionSet(null);
+    setActiveTopic(null);
+    setActiveRacingTopic(null);
+    setActiveRaceResultsSession(null);
+    setIsDiagnosticOpen(false);
+    setIsSettingsOpen(false);
+    setIsAvatarOpen(false);
     setCurrentTab('landing');
   };
 

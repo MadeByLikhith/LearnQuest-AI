@@ -82,20 +82,30 @@ export const AuthPage: React.FC<AuthPageProps> = ({
   // ==========================================
   const handleSignInSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (loading) return;
     setErrorMessage(null);
     setSuccessMessage(null);
     setLoading(true);
 
-    const res = await signInUser(signInEmail, signInPassword);
-    setLoading(false);
+    try {
+      const res = await signInUser(signInEmail, signInPassword);
 
-    if (res.success && res.profile) {
-      setSuccessMessage('Welcome back! Preparing your adventure...');
-      setTimeout(() => {
-        onAuthSuccess(res.profile!);
-      }, 500);
-    } else {
-      setErrorMessage(res.error || 'Invalid email or password.');
+      if (res.success && res.profile) {
+        setSuccessMessage(
+          res.usedLocalFallback
+            ? 'Welcome back! Signed in with your saved device account.'
+            : 'Welcome back! Preparing your adventure...'
+        );
+        setTimeout(() => {
+          onAuthSuccess(res.profile!);
+        }, 400);
+      } else {
+        setErrorMessage(res.error || 'Invalid email or password.');
+      }
+    } catch (err: unknown) {
+      setErrorMessage(err instanceof Error ? err.message : 'Unable to sign in right now. Please try again.');
+    } finally {
+      setLoading(false);
     }
   };
 
@@ -110,7 +120,7 @@ export const AuthPage: React.FC<AuthPageProps> = ({
       setErrorMessage('Please enter your full name.');
       return;
     }
-    if (!regEmail.trim() || !regEmail.includes('@')) {
+    if (!regEmail.trim() || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(regEmail.trim())) {
       setErrorMessage('Please enter a valid email address.');
       return;
     }
@@ -133,7 +143,9 @@ export const AuthPage: React.FC<AuthPageProps> = ({
   };
 
   const handleFinalRegisterSubmit = async () => {
+    if (loading) return;
     setErrorMessage(null);
+    setSuccessMessage(null);
     setLoading(true);
 
     const signUpData: SignUpData = {
@@ -152,20 +164,29 @@ export const AuthPage: React.FC<AuthPageProps> = ({
       studentCodeToLink: regRole === 'parent' && regStudentCode.trim() ? regStudentCode.trim() : undefined,
     };
 
-    const res = await signUpUser(signUpData);
-    setLoading(false);
+    try {
+      const res = await signUpUser(signUpData);
 
-    if (res.success && res.profile) {
-      if (res.requiresEmailVerification) {
-        setVerificationPendingEmail(regEmail);
+      if (res.success && res.profile) {
+        if (res.requiresEmailVerification) {
+          setVerificationPendingEmail(regEmail.trim());
+        } else {
+          setSuccessMessage(
+            res.usedLocalFallback
+              ? 'Account created! Saved on this device (cloud server unavailable). Embarking on your quest...'
+              : 'Account created successfully! Embarking on your quest...'
+          );
+          setTimeout(() => {
+            onAuthSuccess(res.profile!);
+          }, 500);
+        }
       } else {
-        setSuccessMessage('Account created successfully! Embarking on your quest...');
-        setTimeout(() => {
-          onAuthSuccess(res.profile!);
-        }, 600);
+        setErrorMessage(res.error || 'Registration failed. Please try again.');
       }
-    } else {
-      setErrorMessage(res.error || 'Registration failed. Please try again.');
+    } catch (err: unknown) {
+      setErrorMessage(err instanceof Error ? err.message : 'Registration failed. Please try again.');
+    } finally {
+      setLoading(false);
     }
   };
 
@@ -174,17 +195,23 @@ export const AuthPage: React.FC<AuthPageProps> = ({
   // ==========================================
   const handleForgotSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (loading) return;
     setErrorMessage(null);
     setSuccessMessage(null);
     setLoading(true);
 
-    const res = await resetPasswordForUser(forgotEmail);
-    setLoading(false);
+    try {
+      const res = await resetPasswordForUser(forgotEmail);
 
-    if (res.success) {
-      setSuccessMessage(res.message);
-    } else {
-      setErrorMessage(res.message);
+      if (res.success) {
+        setSuccessMessage(res.message);
+      } else {
+        setErrorMessage(res.message);
+      }
+    } catch (err: unknown) {
+      setErrorMessage(err instanceof Error ? err.message : 'Could not send reset link.');
+    } finally {
+      setLoading(false);
     }
   };
 

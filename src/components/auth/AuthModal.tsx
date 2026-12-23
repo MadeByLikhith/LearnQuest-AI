@@ -40,47 +40,56 @@ export const AuthModal: React.FC<AuthModalProps> = ({
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (loading) return;
     setErrorMessage(null);
+    setSuccessNotice(null);
     setLoading(true);
 
-    if (mode === 'signup') {
-      if (!displayName.trim()) {
-        setErrorMessage('Please enter your adventurer display name.');
-        setLoading(false);
-        return;
-      }
+    try {
+      if (mode === 'signup') {
+        if (!displayName.trim()) {
+          setErrorMessage('Please enter your adventurer display name.');
+          return;
+        }
 
-      const res = await signUpUser({
-        email,
-        password,
-        displayName: displayName.trim(),
-        role,
-        grade: role === 'student' ? 'Class 6' : undefined,
-      });
+        const res = await signUpUser({
+          email,
+          password,
+          displayName: displayName.trim(),
+          role,
+          grade: role === 'student' ? 'Class 6' : undefined,
+        });
 
-      if (res.success && res.profile) {
-        setSuccessNotice('Account created successfully! Welcome aboard.');
-        setTimeout(() => {
-          onAuthSuccess(res.profile!);
-          onClose();
-        }, 500);
+        if (res.success && res.profile) {
+          if (res.requiresEmailVerification) {
+            setSuccessNotice('Verification email sent! Please confirm your email before signing in.');
+          } else {
+            setSuccessNotice('Account created successfully! Welcome aboard.');
+            setTimeout(() => {
+              onAuthSuccess(res.profile!);
+              onClose();
+            }, 400);
+          }
+        } else {
+          setErrorMessage(res.error || 'Failed to create account.');
+        }
       } else {
-        setErrorMessage(res.error || 'Failed to create account.');
+        const res = await signInUser(email, password);
+        if (res.success && res.profile) {
+          setSuccessNotice('Signed in successfully! Loading your quest...');
+          setTimeout(() => {
+            onAuthSuccess(res.profile!);
+            onClose();
+          }, 400);
+        } else {
+          setErrorMessage(res.error || 'Invalid email or password.');
+        }
       }
-    } else {
-      const res = await signInUser(email, password);
-      if (res.success && res.profile) {
-        setSuccessNotice('Signed in successfully! Loading your quest...');
-        setTimeout(() => {
-          onAuthSuccess(res.profile!);
-          onClose();
-        }, 500);
-      } else {
-        setErrorMessage(res.error || 'Invalid email or password.');
-      }
+    } catch (err: unknown) {
+      setErrorMessage(err instanceof Error ? err.message : 'Request failed. Please try again.');
+    } finally {
+      setLoading(false);
     }
-
-    setLoading(false);
   };
 
   return (

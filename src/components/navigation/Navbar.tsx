@@ -12,6 +12,7 @@ import {
   Users,
   CheckCircle2,
   LogIn,
+  LogOut,
   Home,
   Map
 } from 'lucide-react';
@@ -257,6 +258,18 @@ export const Navbar: React.FC<NavbarProps> = ({
                   >
                     <Settings className="w-5 h-5" />
                   </button>
+
+                  {/* Quick Sign Out Button */}
+                  {onSignOut && (
+                    <button
+                      onClick={onSignOut}
+                      className="hidden sm:flex items-center space-x-1.5 px-3 py-2 text-xs font-black text-[#DC2626] bg-white hover:bg-[#FEE2E2] rounded-xl border-2 border-[#E5E7EB] hover:border-[#FCA5A5] transition-all cursor-pointer"
+                      title="Sign Out"
+                    >
+                      <LogOut className="w-4 h-4" />
+                      <span className="hidden md:inline">Sign Out</span>
+                    </button>
+                  )}
                 </>
               ) : (
                 <button
